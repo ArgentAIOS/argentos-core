@@ -9,7 +9,7 @@ API_KEY="${ATERA_API_KEY}"
 BASE_URL="https://api.atera.com/api/v3"
 # Atera API token (JWT) goes as Bearer; the legacy key (X-API-KEY) is retired 2027-01-26.
 case "${API_KEY}" in eyJ*) AUTH_HEADER="Authorization: Bearer ${API_KEY}" ;; *) AUTH_HEADER="X-API-KEY: ${API_KEY}" ;; esac
-OUTPUT_FILE="/Users/sem/argent/docs/atera-technician-ids.json"
+OUTPUT_FILE="${HOME}/argent/docs/atera-technician-ids.json"
 
 if [ -z "$API_KEY" ]; then
   echo "Error: ATERA_API_KEY not set"
