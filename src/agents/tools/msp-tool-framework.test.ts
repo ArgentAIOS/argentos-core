@@ -419,7 +419,9 @@ describe("createMSPTool", () => {
 
 describe("mspAuthHeader", () => {
   it("sends an Atera API token (JWT) as Bearer", () => {
-    expect(mspAuthHeader("Atera", "eyJa.eyJb.sig")).toEqual({ Authorization: "Bearer eyJa.eyJb.sig" });
+    expect(mspAuthHeader("Atera", "eyJa.eyJb.sig")).toEqual({
+      Authorization: "Bearer eyJa.eyJb.sig",
+    });
   });
 
   it("keeps X-API-KEY for a legacy Atera key and for other services", () => {
