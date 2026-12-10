@@ -6,7 +6,9 @@
 set -e
 
 API_KEY="${ATERA_API_KEY}"
-BASE_URL="https://app.atera.com/api/v3"
+BASE_URL="https://api.atera.com/api/v3"
+# Atera API token (JWT) goes as Bearer; the legacy key (X-API-KEY) is retired 2027-01-26.
+case "${API_KEY}" in eyJ*) AUTH_HEADER="Authorization: Bearer ${API_KEY}" ;; *) AUTH_HEADER="X-API-KEY: ${API_KEY}" ;; esac
 OUTPUT_FILE="/Users/sem/argent/docs/atera-technician-ids.json"
 
 if [ -z "$API_KEY" ]; then
@@ -23,7 +25,7 @@ TEMP_FILE=$(mktemp)
 FIRST_PAGE=$(curl -s -X GET \
   "${BASE_URL}/tickets?itemsInPage=50&page=1" \
   -H "Accept: application/json" \
-  -H "X-API-KEY: ${API_KEY}")
+  -H "${AUTH_HEADER}")
 
 TOTAL_PAGES=$(echo "$FIRST_PAGE" | jq -r '.totalPages // 1')
 echo "📄 Found ${TOTAL_PAGES} pages of tickets to process..."
@@ -35,7 +37,7 @@ for ((page=1; page<=TOTAL_PAGES; page++)); do
   RESPONSE=$(curl -s -X GET \
     "${BASE_URL}/tickets?itemsInPage=50&page=${page}" \
     -H "Accept: application/json" \
-    -H "X-API-KEY: ${API_KEY}")
+    -H "${AUTH_HEADER}")
   
   # Extract technician assignments (TechnicianContactID)
   echo "$RESPONSE" | jq -r '.items[] | 

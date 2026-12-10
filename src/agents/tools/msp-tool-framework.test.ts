@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   createMSPTool,
+  mspAuthHeader,
   MSPApiError,
   isRetryableError,
   withRetry,
@@ -413,5 +414,16 @@ describe("createMSPTool", () => {
 
     const result = await tool.execute("call-1", {});
     expect((result.content[0] as any).text).toContain("Authentication failed");
+  });
+});
+
+describe("mspAuthHeader", () => {
+  it("sends an Atera API token (JWT) as Bearer", () => {
+    expect(mspAuthHeader("Atera", "eyJa.eyJb.sig")).toEqual({ Authorization: "Bearer eyJa.eyJb.sig" });
+  });
+
+  it("keeps X-API-KEY for a legacy Atera key and for other services", () => {
+    expect(mspAuthHeader("Atera", "0".repeat(32))).toEqual({ "X-API-KEY": "0".repeat(32) });
+    expect(mspAuthHeader("Hudu", "eyJa.eyJb.sig")).toEqual({ "X-API-KEY": "eyJa.eyJb.sig" });
   });
 });
