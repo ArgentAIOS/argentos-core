@@ -130,7 +130,7 @@
     },
     {
       "file": "src/agents/tools/atera-integration.ts",
-      "line": 359,
+      "line": 360,
       "code": "TS2741",
       "message": "Property 'details' is missing in type '{ content: { type: \"text\"; text: string; }[]; }' but required in type 'AgentToolResult<unknown>'."
     },
@@ -268,7 +268,7 @@
     },
     {
       "file": "src/agents/tools/msp-tool-framework.ts",
-      "line": 480,
+      "line": 491,
       "code": "TS2741",
       "message": "Property 'details' is missing in type '{ content: { type: \"text\"; text: string; }[]; }' but required in type 'AgentToolResult<unknown>'."
     },

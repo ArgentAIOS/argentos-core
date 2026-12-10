@@ -22,6 +22,7 @@ import type { AgentToolResult } from "../../agent-core/core.js";
 import type { AnyAgentTool } from "./common.js";
 import {
   createMSPTool,
+  mspAuthHeader,
   mspFetch,
   MSPApiError,
   resolveServiceApiKey,
@@ -34,7 +35,7 @@ import {
 // Atera-specific Config
 // ────────────────────────────────────────────────────────────────
 
-const ATERA_BASE = "https://app.atera.com/api/v3";
+const ATERA_BASE = "https://api.atera.com/api/v3";
 
 interface AteraToolConfig extends MSPToolConfig {
   technicianId?: number;
@@ -565,7 +566,7 @@ const remoteActions: Record<string, MSPActionHandler<AteraToolConfig>> = {
       method: "DELETE",
       headers: {
         Accept: "application/json",
-        "X-API-KEY": config.apiKey,
+        ...mspAuthHeader("Atera", config.apiKey),
       },
       signal: AbortSignal.timeout(15000),
     });

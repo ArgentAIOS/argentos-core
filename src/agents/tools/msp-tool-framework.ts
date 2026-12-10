@@ -196,6 +196,17 @@ export class MSPApiError extends Error {
 }
 
 /**
+ * Auth header for an MSP API key. Atera API tokens (JWT) go as Bearer; Atera retires
+ * its legacy 32-hex account key (X-API-KEY) on 2027-01-26. Every other service keeps X-API-KEY.
+ */
+export function mspAuthHeader(service: string, apiKey: string): Record<string, string> {
+  const key = apiKey.trim();
+  return service.toLowerCase() === "atera" && key.startsWith("eyJ")
+    ? { Authorization: `Bearer ${key}` }
+    : { "X-API-KEY": apiKey };
+}
+
+/**
  * Standard fetch wrapper for MSP API calls.
  * Handles: response parsing, error normalization, retry-ready error classification.
  */
@@ -217,7 +228,7 @@ export async function mspFetch(params: {
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
-        "X-API-KEY": apiKey,
+        ...mspAuthHeader(service, apiKey),
         ...headers,
       },
       body: body ? JSON.stringify(body) : undefined,
