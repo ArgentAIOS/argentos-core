@@ -303,7 +303,7 @@ Scale across 20 customers: **$321K/year** operational cost reduction.
 ## API Reference
 
 Full Swagger spec scraped from `app.atera.com/apidocs` available at:
-`/Users/sem/argent/docs/atera-api-spec.json`
+`~/argent/docs/atera-api-spec.json`
 
 100+ endpoints documented including:
 
